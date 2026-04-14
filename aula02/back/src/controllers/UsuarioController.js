@@ -4,6 +4,15 @@ import { v4 as uuidv4 } from "uuid";
 import jwt from "jsonwebtoken";
 
 export class UsuarioController {
+    static obterCookieOptions() {
+        const isProducao = process.env.NODE_ENV === "production";
+        return {
+            httpOnly: true,
+            sameSite: isProducao ? "none" : "lax",
+            secure: isProducao,
+            maxAge: 60 * 60 * 1000
+        };
+    }
     static async listarUsuarios(req, res) {
         try {
             const result = await UsuarioModel.listarUsuarios();
